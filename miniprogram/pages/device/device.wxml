@@ -1,0 +1,93 @@
+<!--pages/device/device.wxml-->
+<view class="container">
+
+  <!-- 设备连接状态 -->
+  <view class="card connection-card">
+    <view class="connection-status">
+      <view class="status-dot {{connected ? 'connected' : 'disconnected'}}"></view>
+      <text class="status-text">{{connected ? '已连接' : '未连接'}}</text>
+    </view>
+    <button wx:if="{{!connected}}" class="btn btn-primary" bindtap="scanDevices">扫描连接设备</button>
+    <button wx:else class="btn btn-danger" bindtap="disconnectDevice">断开连接</button>
+  </view>
+
+  <!-- 设备信息 -->
+  <view class="card device-info" wx:if="{{deviceInfo}}">
+    <view class="info-item">
+      <text class="info-label">设备ID</text>
+      <text class="info-value">{{deviceInfo.deviceId}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">设备名称</text>
+      <text class="info-value">{{deviceInfo.deviceName}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">固件版本</text>
+      <text class="info-value">{{firmwareVersion}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">最后同步</text>
+      <text class="info-value">{{lastSyncTime}}</text>
+    </view>
+  </view>
+
+  <!-- 电量信息 -->
+  <view class="card battery-card">
+    <view class="battery-header">
+      <text class="battery-title">当前电量</text>
+      <text class="battery-level {{batteryLevel < 20 ? 'low' : ''}}">{{batteryLevel}}%</text>
+    </view>
+    <view class="battery-visual">
+      <view class="battery-bar">
+        <view class="battery-fill" style="width: {{batteryLevel}}%;"></view>
+      </view>
+      <view class="battery-text">
+        <text wx:if="{{batteryLevel >= 80}}">充足</text>
+        <text wx:elif="{{batteryLevel >= 20}}">正常</text>
+        <text wx:else>低电量</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能开关 -->
+  <view class="card switches-card">
+    <view class="switch-item">
+      <view class="switch-info">
+        <text class="switch-title">SOS求助</text>
+        <text class="switch-desc">一键紧急求助功能</text>
+      </view>
+      <switch checked="{{sosEnabled}}" bindchange="toggleSOS" color="#4CAF50"/>
+    </view>
+    <view class="switch-item">
+      <view class="switch-info">
+        <text class="switch-title">跌倒检测</text>
+        <text class="switch-desc">自动检测跌倒并告警</text>
+      </view>
+      <switch checked="{{fallDetectionEnabled}}" bindchange="toggleFallDetection" color="#4CAF50"/>
+    </view>
+    <view class="switch-item">
+      <view class="switch-info">
+        <text class="switch-title">自动上传</text>
+        <text class="switch-desc">自动上传健康数据</text>
+      </view>
+      <switch checked="{{autoUploadEnabled}}" bindchange="toggleAutoUpload" color="#4CAF50"/>
+    </view>
+  </view>
+
+  <!-- 设备操作 -->
+  <view class="card actions-card">
+    <button class="action-btn" bindtap="viewDetail">
+      <text class="action-icon">📋</text>
+      <text>设备详情</text>
+    </button>
+    <button class="action-btn" bindtap="viewDetail">
+      <text class="action-icon">📊</text>
+      <text>数据统计</text>
+    </button>
+    <button class="action-btn" bindtap="viewDetail">
+      <text class="action-icon">🔧</text>
+      <text>设备诊断</text>
+    </button>
+  </view>
+
+</view>

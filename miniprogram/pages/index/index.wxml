@@ -1,0 +1,131 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+
+  <!-- 老人信息卡片 -->
+  <view class="card elder-card" wx:if="{{elderInfo}}">
+    <view class="elder-avatar">
+      <image src="{{elderInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill"/>
+    </view>
+    <view class="elder-info">
+      <text class="elder-name">{{elderInfo.name}}</text>
+      <text class="elder-detail">{{elderInfo.age}}岁 | {{elderInfo.nursingLevel}}</text>
+      <text class="elder-detail">床位: {{elderInfo.bedNo}}</text>
+    </view>
+  </view>
+
+  <!-- SOS状态 -->
+  <view class="card sos-card" wx:if="{{sosActive}}">
+    <view class="sos-icon">🚨</view>
+    <view class="sos-text">SOS已激活，等待响应...</view>
+  </view>
+
+  <!-- 最新健康数据 -->
+  <view class="card health-card" wx:if="{{latestHealth}}">
+    <view class="card-header">
+      <text class="card-title">最新健康数据</text>
+      <text class="card-more" bindtap="viewHealthDetail">查看更多 ></text>
+    </view>
+    <view class="health-grid">
+      <view class="health-item">
+        <text class="health-label">心率</text>
+        <text class="health-value {{latestHealth.heartRateAbnormal ? 'abnormal' : ''}}">
+          {{latestHealth.heartRate}}
+        </text>
+        <text class="health-unit">bpm</text>
+      </view>
+      <view class="health-item">
+        <text class="health-label">血氧</text>
+        <text class="health-value {{latestHealth.bloodOxygenAbnormal ? 'abnormal' : ''}}">
+          {{latestHealth.bloodOxygen}}
+        </text>
+        <text class="health-unit">%</text>
+      </view>
+      <view class="health-item">
+        <text class="health-label">血压</text>
+        <text class="health-value {{latestHealth.bloodPressureAbnormal ? 'abnormal' : ''}}">
+          {{latestHealth.systolicBP}}/{{latestHealth.diastolicBP}}
+        </text>
+        <text class="health-unit">mmHg</text>
+      </view>
+      <view class="health-item">
+        <text class="health-label">体温</text>
+        <text class="health-value {{latestHealth.temperatureAbnormal ? 'abnormal' : ''}}">
+          {{latestHealth.temperature}}
+        </text>
+        <text class="health-unit">°C</text>
+      </view>
+    </view>
+    <text class="health-time">更新时间: {{latestHealth.recordTime}}</text>
+  </view>
+
+  <!-- 今日步数 -->
+  <view class="card steps-card">
+    <view class="steps-header">
+      <text class="steps-title">今日步数</text>
+      <text class="steps-target">目标: 5000步</text>
+    </view>
+    <view class="steps-content">
+      <text class="steps-number">{{todaySteps}}</text>
+      <text class="steps-unit">步</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{todaySteps/50}}%"></view>
+    </view>
+  </view>
+
+  <!-- 电量信息 -->
+  <view class="card battery-card">
+    <view class="battery-header">
+      <text class="battery-title">电量</text>
+      <text class="battery-level {{batteryLevel < 20 ? 'low' : ''}}">{{batteryLevel}}%</text>
+    </view>
+    <view class="battery-icon">
+      <view class="battery-body">
+        <view class="battery-fill" style="width: {{batteryLevel}}%;"></view>
+      </view>
+      <view class="battery-tip"></view>
+    </view>
+  </view>
+
+  <!-- 快捷功能 -->
+  <view class="card quick-actions">
+    <view class="action-item" bindtap="viewDevice">
+      <view class="action-icon">📱</view>
+      <text class="action-name">设备管理</text>
+    </view>
+    <view class="action-item" bindtap="sendMessage">
+      <view class="action-icon">💬</view>
+      <text class="action-name">发送消息</text>
+    </view>
+    <view class="action-item" bindtap="viewMessages">
+      <view class="action-icon">📩</view>
+      <text class="action-name">消息中心</text>
+    </view>
+    <view class="action-item" bindtap="viewSettings">
+      <view class="action-icon">⚙️</view>
+      <text class="action-name">设置</text>
+    </view>
+  </view>
+
+  <!-- 最新消息 -->
+  <view class="card message-card" wx:if="{{messages.length > 0}}">
+    <view class="card-header">
+      <text class="card-title">最新消息</text>
+      <text class="card-more" bindtap="viewMessages">查看全部 ></text>
+    </view>
+    <view class="message-list">
+      <view class="message-item" wx:for="{{messages}}" wx:key="id" bindtap="viewMessageDetail">
+        <view class="message-icon">
+          <text wx:if="{{item.type === 'FAMILY'}}">👨‍👩‍👧</text>
+          <text wx:elif="{{item.type === 'NOTIFICATION'}}">📢</text>
+          <text wx:else>📬</text>
+        </view>
+        <view class="message-content">
+          <text class="message-title">{{item.title}}</text>
+          <text class="message-time">{{item.createTime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

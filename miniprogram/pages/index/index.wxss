@@ -1,0 +1,302 @@
+/* pages/index/index.wxss */
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.card {
+  background: white;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 老人信息卡片 */
+.elder-card {
+  display: flex;
+  align-items: center;
+}
+
+.elder-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  overflow: hidden;
+  margin-right: 24rpx;
+}
+
+.elder-avatar image {
+  width: 100%;
+  height: 100%;
+}
+
+.elder-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.elder-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.elder-detail {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 4rpx;
+}
+
+/* SOS卡片 */
+.sos-card {
+  background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+}
+
+.sos-icon {
+  font-size: 64rpx;
+  margin-right: 20rpx;
+}
+
+.sos-text {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+/* 健康卡片 */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.card-more {
+  font-size: 28rpx;
+  color: #4CAF50;
+}
+
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.health-item {
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  text-align: center;
+}
+
+.health-label {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.health-value {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.health-value.abnormal {
+  color: #ff4444;
+}
+
+.health-unit {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.health-time {
+  display: block;
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 16rpx;
+}
+
+/* 步数卡片 */
+.steps-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.steps-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.steps-target {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.steps-content {
+  text-align: center;
+  margin: 32rpx 0;
+}
+
+.steps-number {
+  font-size: 72rpx;
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+.steps-unit {
+  font-size: 28rpx;
+  color: #999;
+  margin-left: 8rpx;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: #e0e0e0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50 0%, #81C784 100%);
+  transition: width 0.3s;
+}
+
+/* 电量卡片 */
+.battery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.battery-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.battery-level {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+.battery-level.low {
+  color: #ff4444;
+}
+
+.battery-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx 0;
+}
+
+.battery-body {
+  width: 120rpx;
+  height: 60rpx;
+  border: 4rpx solid #333;
+  border-radius: 8rpx;
+  padding: 4rpx;
+  position: relative;
+}
+
+.battery-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50 0%, #81C784 100%);
+  border-radius: 4rpx;
+  transition: width 0.3s;
+}
+
+.battery-tip {
+  width: 8rpx;
+  height: 32rpx;
+  background: #333;
+  border-radius: 0 4rpx 4rpx 0;
+  margin-left: -4rpx;
+}
+
+/* 快捷功能 */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0;
+}
+
+.action-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.action-name {
+  font-size: 24rpx;
+  color: #333;
+}
+
+/* 消息卡片 */
+.message-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.message-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.message-item:last-child {
+  border-bottom: none;
+}
+
+.message-icon {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.message-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.message-title {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.message-time {
+  font-size: 24rpx;
+  color: #999;
+}
